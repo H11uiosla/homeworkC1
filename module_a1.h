@@ -2,8 +2,13 @@
 #define MODULE_A1_H
 
 #include <stdio.h>
-#include "common.h"
 
-ReturnCode read_and_split(const char *line, int *even, int *even_len, int *odd,  int *odd_len);
+/* Считывает первый символ файла и проверяет, есть ли данные. */
+int start_reading(FILE *input, int *ch);
 
-#endif // MODULE_A1_H
+/* На входе ch содержит первый символ строки, на выходе — первый
+   символ следующей строки или EOF. Длины массивов вычисляются заново. */
+int read_and_split(FILE *input, int *ch, int even[], int *even_count,
+                   int odd[], int *odd_count);
+
+#endif
