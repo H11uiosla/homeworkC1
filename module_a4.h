@@ -1,6 +1,9 @@
 #ifndef MODULE_A4_H
 #define MODULE_A4_H
 
-void merge_arrays(const int *even, int even_len, const int *odd,  int odd_len, int *merged, int *merged_len);
+/* Группы уже отсортированы. Одна из них может быть пустой. */
+void merge_arrays(const int first[], int first_count,
+                  const int second[], int second_count,
+                  int result[], int *result_count);
 
-#endif // MODULE_A4_H
+#endif
