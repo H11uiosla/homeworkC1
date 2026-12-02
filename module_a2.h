@@ -1,6 +1,7 @@
 #ifndef MODULE_A2_H
 #define MODULE_A2_H
 
-void sort_even(int *array, int n);
+/* Сортирует чётные числа по возрастанию методом вставок. */
+void sort_even(const int values[], int count, int sorted[]);
 
-#endif // MODULE_A2_H
+#endif
