@@ -1,18 +1,24 @@
 #include "module_a2.h"
 #include "common.h"
+#include <assert.h>
 
-static void swap(int *a, int *b) {
-  int temp = *a;
-  *a = *b;
-  *b = temp;
-}
+void sort_even(const int values[], int count, int sorted[])
+{
+    assert(count > 0 && count <= MAX_NUMBERS);
 
-void sort_even(int *array, int n) {
-  for (int i = 0; i < n - STEP; i++) {
-    for (int j = 0; j < n - i - STEP; j++) {
-      if (array[j] > array[j + STEP]) {
-        swap(array + j, array + j + STEP);
-      }
+    for (int i = 0; i < count; i++)
+    {
+        int value = values[i];
+        int j = i;
+
+        assert(value % 2 == 0);
+
+        while (j > 0 && sorted[j - 1] > value)
+        {
+            sorted[j] = sorted[j - 1];
+            j--;
+        }
+
+        sorted[j] = value;
     }
-  }
 }
