@@ -1,11 +1,25 @@
 #include "module_a5.h"
+#include "common.h"
+#include <assert.h>
 
-void write_array(FILE *file, const int *array, int n) {
-  for (int i = 0; i < n; i++) {
-    if (i > 0) {
-      fprintf(file, " ");
+int write_to_file(FILE *output, const int values[], int count)
+{
+    int rc = OK;
+
+    assert(output != NULL);
+    assert(!ferror(output));
+
+    for (int i = 0; i < count && rc == OK; i++)
+    {
+        if (i > 0 && fputc(' ', output) == EOF)
+            rc = ERR_OUTPUT;
+
+        if (rc == OK && fprintf(output, "%d", values[i]) < 0)
+            rc = ERR_OUTPUT;
     }
-    fprintf(file, "%d", array[i]);
-  }
-  fprintf(file, "\n");
+
+    if (rc == OK && fputc('\n', output) == EOF)
+        rc = ERR_OUTPUT;
+
+    return rc;
 }
