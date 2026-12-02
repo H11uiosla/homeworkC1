@@ -1,6 +1,7 @@
 #ifndef MODULE_A3_H
 #define MODULE_A3_H
 
-void sort_odd(int *array, int n);
+/* Сортирует нечётные числа по убыванию методом вставок. */
+void sort_odd(const int values[], int count, int sorted[]);
 
-#endif // MODULE_A3_H
+#endif
