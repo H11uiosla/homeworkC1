@@ -3,6 +3,6 @@
 
 #include <stdio.h>
 
-void write_array(FILE *file, const int *array, int n);
+int write_to_file(FILE *output, const int values[], int count);
 
-#endif // MODULE_A5_H
+#endif
